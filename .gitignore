@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+*.pyc
+*.pyo
+*.pyd
+
+# Tryton
+*.log
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+*~
+
+# Backups - vos nombreux répertoires de backup
+opportunity-backup-*/
+opportunity-save-*/
+opportunity.BAK
+opportunity_backup_*/

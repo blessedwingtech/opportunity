@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<form col="2">
+    <label string="Convertir les opportunités ?" id="convert_opportunities" colspan="2" xalign="0"/>
+    <label name="end_date"/>
+    <field name="end_date"/>
+</form>

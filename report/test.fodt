@@ -1,0 +1,5 @@
+<for each="opportunity in records">
+Début du test
+Description: <opportunity.description/>
+Fin du test
+</for>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<tryton>
+    <data>
+        <record model="ir.ui.view" id="party_view_form">
+            <field name="model">party.party</field>
+            <field name="inherit" ref="party.party_view_form"/>
+            <field name="name">party_form</field>
+            <field name="arch" type="xml">
+                <![CDATA[
+                <?xml version="1.0"?>
+                <data>
+                    <xpath expr="/form/notebook/page[@name='identifiers']" position="after">
+                        <page name="opportunities" id="opportunities" string="Opportunités" col="1">
+                            <field name="opportunities"/>
+                        </page>
+                    </xpath>
+                </data>
+                ]]>
+            </field>
+        </record>
+    </data>
+</tryton>

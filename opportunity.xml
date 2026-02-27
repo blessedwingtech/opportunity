@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<tryton>
+   <data>
+      <!-- Enregistrement des vues -->
+      <record model="ir.ui.view" id="opportunity_view_form">
+         <field name="model">training.opportunity</field>
+         <field name="type">form</field>
+         <field name="name">opportunity_form</field>
+      </record>
+
+      <record model="ir.ui.view" id="opportunity_view_list">
+         <field name="model">training.opportunity</field>
+         <field name="type">tree</field>
+         <field name="name">opportunity_list</field>
+      </record>
+
+      <!-- Action window -->
+      <record model="ir.action.act_window" id="act_opportunity_form">
+         <field name="name">Opportunities</field>
+         <field name="res_model">training.opportunity</field>
+      </record>
+
+      <!-- Association vues/action -->
+      <record model="ir.action.act_window.view" id="act_opportunity_form_view1">
+         <field name="sequence" eval="10"/>
+         <field name="view" ref="opportunity_view_list"/>
+         <field name="act_window" ref="act_opportunity_form"/>
+      </record>
+
+      <record model="ir.action.act_window.view" id="act_opportunity_form_view2">
+         <field name="sequence" eval="20"/>
+         <field name="view" ref="opportunity_view_form"/>
+         <field name="act_window" ref="act_opportunity_form"/>
+      </record>
+
+      <!-- Menu -->
+      <menuitem
+         name="Opportunities"
+         sequence="50"
+         id="menu_opportunity"/>
+      <menuitem
+         parent="menu_opportunity"
+         action="act_opportunity_form"
+         sequence="10"
+         id="menu_opportunity_form"/>
+
+      <!-- Workflow buttons -->
+      <record model="ir.model.button" id="opportunity_convert_button">
+         <field name="name">convert</field>
+         <field name="string">Convertir</field>
+         <field name="model">training.opportunity</field>
+      </record>
+
+      <record model="ir.model.button" id="opportunity_lost_button">
+         <field name="name">lost</field>
+         <field name="string">Perdu</field>
+         <field name="model">training.opportunity</field>
+      </record>
+
+      <record model="ir.model.button" id="opportunity_draft_button">
+         <field name="name">draft</field>
+         <field name="string">Réouvrir</field>
+         <field name="model">training.opportunity</field>
+      </record>
+
+      <!-- Wizard : Vue du formulaire de conversion -->
+      <record model="ir.ui.view" id="opportunity_convert_start_view_form">
+         <field name="model">training.opportunity.convert.start</field>
+         <field name="type">form</field>
+         <field name="name">opportunity_convert_start_form</field>
+      </record>
+
+      <!-- Wizard : Action -->
+      <record model="ir.action.wizard" id="act_convert_opportunities">
+         <field name="name">Convertir les opportunités</field>
+         <field name="wiz_name">training.opportunity.convert</field>
+         <field name="model">training.opportunity</field>
+      </record>
+
+      <!-- Wizard : Mot-clé -->
+      <record model="ir.action.keyword" id="act_convert_opportunities_keyword">
+         <field name="keyword">form_action</field>
+         <field name="model">training.opportunity,-1</field>
+         <field name="action" ref="act_convert_opportunities"/>
+      </record>
+
+      <!-- Rapport -->
+      <record model="ir.action.report" id="report_opportunity">
+         <field name="name">Opportunité</field>
+         <field name="report_name">training.opportunity.report</field>
+         <field name="model">training.opportunity</field>
+         <field name="report">opportunity/report/opportunity.odt</field>
+         <field name="template_extension">odt</field>
+      </record>
+
+      <record model="ir.action.keyword" id="report_opportunity_keyword">
+         <field name="keyword">form_print</field>
+         <field name="model">training.opportunity,-1</field>
+         <field name="action" ref="report_opportunity"/>
+      </record> 
+
+      <!-- Modèle agrégé : vue liste -->
+      <record model="ir.ui.view" id="opportunity_monthly_view_list">
+         <field name="model">training.opportunity.monthly</field>
+         <field name="type">tree</field>
+         <field name="name">opportunity_monthly_list</field>
+      </record>
+
+      <!-- Action window -->
+      <record model="ir.action.act_window" id="act_opportunity_monthly_form">
+         <field name="name">Opportunités mensuelles</field>
+         <field name="res_model">training.opportunity.monthly</field>
+      </record>
+
+      <!-- Association vue/action -->
+      <record model="ir.action.act_window.view" id="act_opportunity_monthly_form_view">
+         <field name="sequence" eval="10"/>
+         <field name="view" ref="opportunity_monthly_view_list"/>
+         <field name="act_window" ref="act_opportunity_monthly_form"/>
+      </record>
+
+      <!-- Menu -->
+      <menuitem
+         parent="menu_opportunity"
+         action="act_opportunity_monthly_form"
+         sequence="50"
+         id="menu_opportunity_monthly_form"/>
+   </data>
+</tryton>

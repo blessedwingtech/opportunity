@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<form>
+    <label name="description"/>
+    <field name="description"/>
+    <label name="party"/>
+    <field name="party"/>
+    <label name="address"/>
+    <field name="address"/>
+    <label name="start_date"/>
+    <field name="start_date"/>
+    <label name="end_date"/>
+    <field name="end_date"/>
+    <label name="duration"/>
+    <field name="duration"/>
+    <label name="comment"/>
+    <field name="comment"/>
+    
+    <separator name="state" colspan="4"/>
+    <label name="state"/>
+    <field name="state"/>
+    <group col="2" colspan="2" id="buttons">
+        <button name="draft" icon="tryton-back" string="Réouvrir"/>
+        <button name="convert" icon="tryton-forward" string="Convertir"/>
+        <button name="lost" icon="tryton-cancel" string="Perdu"/>
+    </group>
+</form>
